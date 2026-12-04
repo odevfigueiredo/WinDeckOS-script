@@ -1,0 +1,30 @@
+name: Repository quality checks
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Inspect legacy files without executing them
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          p = Path('WinDeckOS/PluginLoader_noconsole.exe')
+          b = p.read_bytes()
+          assert b[:2] == b'MZ', 'Unexpected binary header'
+          print('Legacy executable SHA-256:', hashlib.sha256(b).hexdigest())
+          assert Path('WinDeckOS/script_WinDeckOS.bat').stat().st_size > 0
+          assert 'redistribu' in Path('README.pt-BR.md').read_text(encoding='utf-8').lower()
+          print('Inventory only: authenticity, license and safety are NOT verified. No executable was launched.')
+          PY

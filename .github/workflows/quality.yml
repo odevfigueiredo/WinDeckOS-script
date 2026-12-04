@@ -7,12 +7,16 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
       - name: Inspect legacy files without executing them
@@ -23,7 +27,8 @@ jobs:
           p = Path('WinDeckOS/PluginLoader_noconsole.exe')
           b = p.read_bytes()
           assert b[:2] == b'MZ', 'Unexpected binary header'
-          print('Legacy executable SHA-256:', hashlib.sha256(b).hexdigest())
+          expected = '1e8a3ba237269ba9ef367d6b4c288e56af6c5c1df8a70eb2682a359f6dda054d'
+          assert hashlib.sha256(b).hexdigest() == expected, 'Bundled executable differs from the recorded inventory'
           assert Path('WinDeckOS/script_WinDeckOS.bat').stat().st_size > 0
           assert 'redistribu' in Path('README.pt-BR.md').read_text(encoding='utf-8').lower()
           print('Inventory only: authenticity, license and safety are NOT verified. No executable was launched.')

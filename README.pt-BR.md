@@ -10,6 +10,8 @@ Use Windows oficial e suportado, com atualizações de segurança. Instale o Ste
 
 ## Componentes históricos — revisão pendente
 
-O executável de terceiros permanece no histórico e na árvore para preservação. Sua origem, assinatura, hash e direitos de redistribuição não foram verificados. **Não execute nem redistribua o binário incluído até verificar esses itens.** Obtenha plugins opcionais na origem oficial e confira integridade e licença. Não habilite depuração remota nem desative verificações de integridade para personalização. Compatibilidade de jogos e anti-cheat varia.
+O executável de terceiros permanece no histórico e na árvore para preservação. Sua origem, assinatura e direitos de redistribuição não foram verificados. **Não execute nem redistribua o binário incluído até verificar esses itens.** Obtenha plugins opcionais na origem oficial e confira integridade e licença. Não habilite depuração remota nem desative verificações de integridade para personalização. Compatibilidade de jogos e anti-cheat varia.
+
+O CI compara `WinDeckOS/PluginLoader_noconsole.exe` com o SHA-256 registrado `1e8a3ba237269ba9ef367d6b4c288e56af6c5c1df8a70eb2682a359f6dda054d`. Essa comparação detecta mudanças no arquivo. A identificação do fornecedor continua pendente.
 
 As instruções experimentais anteriores estão preservadas no histórico Git, mas não são a instalação recomendada. Nenhum executável foi executado ou validado nesta revisão.
